@@ -1,0 +1,80 @@
+services:
+  nats:
+    image: nats:2.10-alpine
+    command: ["-js", "-sd", "/data"]
+    ports:
+      - "4222:4222"
+    volumes:
+      - nats-data:/data
+
+  producer:
+    build:
+      context: .
+      args:
+        SERVICE: producer
+    depends_on:
+      - nats
+    environment:
+      NATS_URL: nats://nats:4222
+    restart: on-failure
+
+  logger:
+    build:
+      context: .
+      args:
+        SERVICE: logger
+    depends_on:
+      - nats
+    environment:
+      NATS_URL: nats://nats:4222
+    restart: on-failure
+
+  email-sender:
+    build:
+      context: .
+      args:
+        SERVICE: email-sender
+    depends_on:
+      - nats
+    environment:
+      NATS_URL: nats://nats:4222
+    restart: on-failure
+
+  shipping:
+    build:
+      context: .
+      args:
+        SERVICE: shipping
+    depends_on:
+      - nats
+    environment:
+      NATS_URL: nats://nats:4222
+    restart: on-failure
+
+  analytics:
+    build:
+      context: .
+      args:
+        SERVICE: analytics
+    depends_on:
+      - nats
+    environment:
+      NATS_URL: nats://nats:4222
+    restart: on-failure
+    deploy:
+      mode: replicated
+      replicas: 2
+
+  audit:
+    build:
+      context: .
+      args:
+        SERVICE: audit
+    depends_on:
+      - nats
+    environment:
+      NATS_URL: nats://nats:4222
+    restart: on-failure
+
+volumes:
+  nats-data:
