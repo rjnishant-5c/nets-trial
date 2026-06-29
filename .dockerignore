@@ -1,0 +1,12 @@
+node_modules
+dist
+.git
+.gitignore
+docs
+*.md
+**/*.test.ts
+coverage
+.DS_Store
+.env
+.env.local
+*.log
