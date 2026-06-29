@@ -1,0 +1,32 @@
+{
+  "name": "nats-trial",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Node TypeScript NATS messaging demo — fan-out, subject routing, queue groups, JetStream durable consumer",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "start:producer": "node dist/services/producer/index.js",
+    "start:logger": "node dist/services/logger/index.js",
+    "start:email-sender": "node dist/services/email-sender/index.js",
+    "start:shipping": "node dist/services/shipping/index.js",
+    "start:analytics": "node dist/services/analytics/index.js",
+    "start:audit": "node dist/services/audit/index.js"
+  },
+  "dependencies": {
+    "@nats-io/jetstream": "^3.4.0",
+    "@nats-io/nats-core": "^3.4.0",
+    "@nats-io/transport-node": "^3.4.0",
+    "uuid": "^11.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/uuid": "^10.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^4.1.0"
+  }
+}
